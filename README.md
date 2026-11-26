@@ -24,6 +24,12 @@ pip3 install Pillow             # engine(python)
 **2. Install the package in Stata:**
 
 ```stata
+ssc install addlogo
+```
+
+To install the development version from this repository instead:
+
+```stata
 net install addlogo, from("https://raw.githubusercontent.com/ericabooth/addlogo-stata-public/main/") replace force
 help addlogo
 ```
