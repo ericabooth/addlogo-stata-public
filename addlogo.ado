@@ -1,4 +1,4 @@
-*! addlogo 1.0.2  Eric Booth  09nov2026
+*! version 1.0.2  09nov2026  Eric A. Booth, Sr Researcher, Texas 2036
 *! Stamp a logo onto a Stata graph: export the graph, composite a logo, save it.
 *!
 *! Syntax:
