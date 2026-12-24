@@ -39,7 +39,8 @@
 {synopt :{cmdab:op:acity(}{it:#}{cmd:)}}alpha multiplier {cmd:0}-{cmd:1}; default {cmd:1}{p_end}
 
 {syntab :Source graph}
-{synopt :{cmdab:w:idth(}{it:#}{cmd:)}}export width in px for the current/named graph; default {cmd:2400}{p_end}
+{synopt :{cmdab:w:idth(}{it:#}{cmd:)}}export width in px for the current graph, a named graph,
+or a {cmd:.gph} file; default {cmd:2400}{p_end}
 {synopt :{cmdab:n:ame(}{it:name}{cmd:)}}export a specific named graph in memory{p_end}
 
 {syntab :Engine}
@@ -65,6 +66,10 @@ With no {cmd:using}, the current graph (or the one named in {cmd:name()}) is
 exported first.  A {cmd:using} ending in {cmd:.gph} is opened and rendered; any
 other {cmd:using} is treated as an already-exported image.  Output may be PNG,
 TIF, JPG, or PDF; the format is taken from the {cmd:saving()} extension.
+
+{pstd}
+{cmd:addlogo} requires Stata 16 or newer and one image engine (see
+{help addlogo##engines:Engines}).
 
 
 {marker quickstart}{...}
@@ -141,8 +146,9 @@ same way.
 {dlgtab:Source graph}
 
 {phang}
-{cmdab:w:idth(}{it:#}{cmd:)} is the pixel width at which the current or named
-graph is exported before compositing (default {cmd:2400}).
+{cmdab:w:idth(}{it:#}{cmd:)} is the pixel width at which the current graph, a
+named graph, or a {cmd:.gph} file given with {cmd:using} is exported before
+compositing (default {cmd:2400}).
 
 {phang}
 {cmdab:n:ame(}{it:name}{cmd:)} exports the named graph in memory instead of the

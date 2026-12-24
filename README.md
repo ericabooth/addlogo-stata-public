@@ -13,6 +13,8 @@ The compositing is done by **ImageMagick** or by a small **Python + Pillow** hel
 
 ## Install
 
+`addlogo` requires Stata 16 or newer and one image engine.
+
 **1. Install one image engine** (either is fine; ImageMagick needs no Python):
 
 ```bash
@@ -51,7 +53,7 @@ global ADDLOGO_PY     "/opt/homebrew/bin/python3"      // the python3 that has P
 | `scale(#)`        | `.12`  | logo **width as a fraction of the graph width** (above 0, at most 1) |
 | `pad(#)`          | `.02`  | margin from the edge, as a fraction of graph width (0 to below .5) |
 | `opacity(#)`      | `1`    | `0`–`1` alpha multiplier (e.g. `.85` for a subtle watermark); works on logos with or without transparency |
-| `width(#)`        | `2400` | export width in px when stamping the current/named graph |
+| `width(#)`        | `2400` | export width in px for the current graph, a named graph, or a `.gph` file |
 | `name(str)`       | —      | export a specific named graph in memory |
 | `engine(str)`     | `auto` | `auto` \| `python` \| `magick` |
 | `pyexec(str)`     | —      | python interpreter that has Pillow |

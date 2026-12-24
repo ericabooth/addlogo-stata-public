@@ -16,7 +16,7 @@
 *!   scale(#)        logo width as a fraction of graph width    (default: .12)
 *!   pad(#)          margin from edge as a fraction of width    (default: .02)
 *!   opacity(#)      0..1 alpha multiplier for the logo         (default: 1)
-*!   width(#)        export width in px for the current graph   (default: 2400)
+*!   width(#)        export width in px for a Stata graph      (default: 2400)
 *!   name(str)       export a specific named graph in memory
 *!   engine(str)     auto | python | magick                    (default: auto)
 *!   pyexec(str)     python interpreter that has Pillow
