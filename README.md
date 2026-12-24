@@ -20,7 +20,8 @@ The compositing is done by **ImageMagick** or by a small **Python + Pillow** hel
 ```bash
 brew install imagemagick        # engine(magick)  — self-contained
 # --- or ---
-pip3 install Pillow             # engine(python)
+brew install pillow             # engine(python), for Homebrew's python3
+pip3 install Pillow             # engine(python), for any other python3
 ```
 
 **2. Install the package in Stata:**
@@ -118,6 +119,7 @@ Eric A. Booth, Sr Researcher, Texas 2036 (eric.a.booth@gmail.com), 2026. MIT-lic
 
 ## Changes
 
+- **1.0.3** (2026-12-24): `saving()` accepts names with more than one period, such as `fig.v2.png`.
 - **1.0.2** (2026-11-09): `opacity()` fades any logo, including a JPG or a PNG without transparency, with both engines. `name()` works in batch mode after `addlogo using *.gph`. `scale()`, `pad()`, `width()`, and the `saving()` folder are checked before the graph is drawn. If compositing stops, the engine's own message is shown. On Windows, the usual Python and ImageMagick folders are searched.
 - **1.0.1** (2026-11-09): long-form positions such as `northwest`, `top-left`, and `center` work with both engines, and an unknown position is an error. `addlogo using X, saving(X) replace` re-brands a file in place. `logo()`, `saving()`, and `using` accept a leading `~`.
 - **1.0.0** (2026-07-18): first public version.

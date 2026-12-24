@@ -1,5 +1,5 @@
 {smcl}
-{* *! version 1.0.2  2026-11-09}{...}
+{* *! version 1.0.3  2026-12-24}{...}
 {viewerjumpto "Syntax" "addlogo##syntax"}{...}
 {viewerjumpto "Description" "addlogo##description"}{...}
 {viewerjumpto "Getting started" "addlogo##quickstart"}{...}
@@ -179,7 +179,8 @@ python.org installs under {cmd:%LOCALAPPDATA%/Programs/Python}, and the
 
 {p 8 12 2}o  {bf:ImageMagick} -- install with {cmd:brew install imagemagick}
 (macOS); it is used with no Python at all.{p_end}
-{p 8 12 2}o  {bf:Python + Pillow} -- install with {cmd:pip install Pillow}; the
+{p 8 12 2}o  {bf:Python + Pillow} -- install with {cmd:pip install Pillow}, or
+with {cmd:brew install pillow} if your Python comes from Homebrew; the
 shipped helper {cmd:addlogo_helper.py} does the compositing.{p_end}
 
 {pstd}
@@ -234,6 +235,9 @@ On macOS, a Stata launched from the Dock has a minimal {cmd:PATH} that omits
 
 {marker changes}{...}
 {title:Changes}
+
+{phang}1.0.3 (2026-12-24): {cmd:saving()} accepts names with more than one period,
+such as {cmd:fig.v2.png}.{p_end}
 
 {phang}1.0.2 (2026-11-09): {cmd:opacity()} fades any logo, including a JPG or a
 PNG without transparency, with both engines. {cmd:name()} works in batch mode

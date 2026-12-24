@@ -1,4 +1,4 @@
-*! version 1.0.2  09nov2026  Eric A. Booth, Sr Researcher, Texas 2036
+*! version 1.0.3  24dec2026  Eric A. Booth, Sr Researcher, Texas 2036
 *! Stamp a logo onto a Stata graph: export the graph, composite a logo, save it.
 *!
 *! Syntax:
@@ -29,6 +29,7 @@
 *!
 *
 * Versions
+*   1.0.3  24dec2026  file names with more than one period, such as fig.v2.png
 *   1.0.2  09nov2026  opacity() fades any logo with both engines; name() works in
 *                     batch mode after addlogo using *.gph; scale(), pad(),
 *                     width(), and the saving() folder are checked first; usual
@@ -144,8 +145,10 @@ program define addlogo, rclass
     }
 
     // ---------- working files ----------
-    // All intermediates sit beside saving() with clean names: Stata tempfile
-    // names contain a period, which confuses graph export's suffix detection.
+    // All intermediates sit beside saving() with clean names: graph export
+    // reads the suffix at the first period of the name, so Stata tempfile
+    // names are not used, and a period inside the name (fig.v2.png) becomes an
+    // underscore in the working names.
     // The composite is written to a temporary output and copied over saving()
     // only when it succeeds, so using X, saving(X) never loses X.
     local sl = max(strrpos(`"`saving'"', "/"), strrpos(`"`saving'"', "\"))
@@ -158,6 +161,9 @@ program define addlogo, rclass
         local stub `"`saving'"'
         local ext ""
     }
+    local wdir  = substr(`"`stub'"', 1, `sl')
+    local wname = subinstr(substr(`"`stub'"', `sl' + 1, .), ".", "_", .)
+    local stub `"`wdir'`wname'"'
     local basepng `"`stub'__addlogo_base.png"'
     local logopng `"`stub'__addlogo_logo.png"'
     local outtmp  `"`stub'__addlogo_out`ext'"'
