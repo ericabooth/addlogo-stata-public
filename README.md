@@ -32,7 +32,7 @@ ssc install addlogo
 To install the development version from this repository instead:
 
 ```stata
-net install addlogo, from("https://raw.githubusercontent.com/ericabooth/addlogo-stata-public/main/") replace force
+net install addlogo, from("https://raw.githubusercontent.com/ericabooth/addlogo-stata-public/main/") replace
 help addlogo
 ```
 
