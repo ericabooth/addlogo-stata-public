@@ -114,10 +114,10 @@ python addlogo_helper.py --base fig.png --logo logo.png --out fig.png --position
 
 ## Author and license
 
-Eric A. Booth, Sr Researcher, Texas 2036 (eric.a.booth@gmail.com), 2026. MIT-licensed. Part of a Stata suite alongside [`googlechart`](https://github.com/ericabooth/googlechart-stata-public), [`googlesheets`](https://github.com/ericabooth/googlesheets-stata-public), and [`webapi`](https://github.com/ericabooth/webapi-stata-public).
+Eric A. Booth, Sr Researcher, Texas 2036 (eric.a.booth@gmail.com), 2026. MIT-licensed. Part of a Stata suite alongside [`googlechart`](https://github.com/ericabooth/googlechart-stata-public), [`googlesheets`](https://github.com/ericabooth/googlesheets-stata-public), and [`webapi`](https://github.com/ericabooth/WebAPI-stata-public).
 
 ## Changes
 
-- **1.0.2 (2026-11-09):** `opacity()` now fades a logo without an alpha channel (a JPG, or a PNG without transparency) under ImageMagick too; it had no effect there. `name()` works after an earlier `addlogo using *.gph` in batch mode (it failed with "could not find Graph window"). `scale()`, `pad()` and `width()` are validated. A missing `saving()` folder is a clear error (r(603)). When compositing fails, the engine's own messages are shown. On Windows the engine runs through `cmd /c` with full quoting, and the ImageMagick, python.org and `py` launcher install locations are probed.
-
-- **1.0.1 (2026-11-09):** long-form positions (`northwest`, `top-left`, `center`, ...) now work with the ImageMagick engine (they silently fell back to `se`), and an unknown position is an error (r(198)). Re-branding in place (`using X ... saving(X) replace`) no longer deletes `X`: the composite goes to a temporary file and is copied over `saving()` only on success. An unreadable logo now fails instead of reusing a logo resized by an earlier call, and temporary files are removed on every exit. The width probe no longer redirects to `/dev/null` on Windows. A leading `~` in `logo()`, `saving()` or `using` is expanded from `HOME`.
+- **1.0.2** (2026-11-09): `opacity()` fades any logo, including a JPG or a PNG without transparency, with both engines. `name()` works in batch mode after `addlogo using *.gph`. `scale()`, `pad()`, `width()`, and the `saving()` folder are checked before the graph is drawn. If compositing stops, the engine's own message is shown. On Windows, the usual Python and ImageMagick folders are searched.
+- **1.0.1** (2026-11-09): long-form positions such as `northwest`, `top-left`, and `center` work with both engines, and an unknown position is an error. `addlogo using X, saving(X) replace` re-brands a file in place. `logo()`, `saving()`, and `using` accept a leading `~`.
+- **1.0.0** (2026-07-18): first public version.

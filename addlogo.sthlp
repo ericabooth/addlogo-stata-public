@@ -235,21 +235,19 @@ On macOS, a Stata launched from the Dock has a minimal {cmd:PATH} that omits
 {marker changes}{...}
 {title:Changes}
 
-{phang}1.0.2 (2026-11-09): {cmd:opacity()} now fades a logo without an alpha
-channel under ImageMagick too; {cmd:name()} works after an earlier
-{cmd:addlogo using} {it:*.gph} in batch mode; {cmd:scale()}, {cmd:pad()} and
-{cmd:width()} are validated; a missing {cmd:saving()} folder is a clear error
-(r(603)); the engine's messages are shown when compositing fails; on Windows
-the engine runs through {cmd:cmd /c} and the usual install folders are
-probed.{p_end}
+{phang}1.0.2 (2026-11-09): {cmd:opacity()} fades any logo, including a JPG or a
+PNG without transparency, with both engines. {cmd:name()} works in batch mode
+after {cmd:addlogo using} {it:*.gph}. {cmd:scale()}, {cmd:pad()}, {cmd:width()},
+and the {cmd:saving()} folder are checked before the graph is drawn. If
+compositing stops, the engine's own message is shown. On Windows, the usual
+Python and ImageMagick folders are searched.{p_end}
 
-{phang}1.0.1 (2026-11-09): long-form positions ({cmd:northwest}, {cmd:top-left},
-{cmd:center}, ...) now work with the ImageMagick engine (they fell back to
-{cmd:se}); an unknown position is an error; re-branding in place no longer
-deletes the source image; an unreadable logo now fails instead of reusing a
-logo resized by an earlier call; temporary files are removed on every exit;
-the width probe no longer uses {cmd:/dev/null} on Windows; a leading {cmd:~} is
-expanded.{p_end}
+{phang}1.0.1 (2026-11-09): long-form positions such as {cmd:northwest},
+{cmd:top-left}, and {cmd:center} work with both engines, and an unknown position
+is an error. {cmd:addlogo using X, saving(X) replace} re-brands a file in place.
+{cmd:logo()}, {cmd:saving()}, and {cmd:using} accept a leading {cmd:~}.{p_end}
+
+{phang}1.0.0 (2026-07-18): first public version.{p_end}
 
 
 {marker remarks}{...}

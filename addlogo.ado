@@ -27,24 +27,15 @@
 *!   global ADDLOGO_PY     "/opt/homebrew/bin/python3"   // must have Pillow
 *!   global ADDLOGO_MAGICK "/opt/homebrew/bin/magick"
 *!
-*! Changes:
-*!   1.0.2  09nov2026  opacity() fades logos that have no alpha channel
-*!                     (opaque PNG, JPG) under ImageMagick too; name() works
-*!                     after an earlier addlogo using *.gph in batch mode (the
-*!                     .gph is opened under its own name and dropped);
-*!                     scale(), pad() and width() are validated; a missing
-*!                     saving() folder is a clear error; the engine's own
-*!                     messages are shown when compositing fails; on Windows
-*!                     the engine runs through cmd /c with full quoting and
-*!                     the usual python/ImageMagick install folders are probed.
-*!   1.0.1  09nov2026  long-form positions work with ImageMagick (they fell
-*!                     back to se); unknown positions are an error; in-place
-*!                     re-branding (using X, saving(X)) no longer deletes X;
-*!                     an unreadable logo fails instead of reusing an older
-*!                     resized logo; temporary files are removed on every
-*!                     exit; Windows-safe stderr redirect; a leading ~ in
-*!                     logo(), saving() or using is expanded.
-*!   1.0.0  18jul2026  first public version.
+*
+* Versions
+*   1.0.2  09nov2026  opacity() fades any logo with both engines; name() works in
+*                     batch mode after addlogo using *.gph; scale(), pad(),
+*                     width(), and the saving() folder are checked first; usual
+*                     Python and ImageMagick folders searched on Windows
+*   1.0.1  09nov2026  long-form positions with both engines; re-branding in place;
+*                     leading ~ in logo(), saving(), and using
+*   1.0.0  18jul2026  first public version
 
 program define addlogo, rclass
     version 16.0
