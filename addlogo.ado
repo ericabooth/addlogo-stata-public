@@ -1,4 +1,4 @@
-*! version 1.0.4  27dec2026  Eric A. Booth, Sr Researcher, Texas 2036
+*! version 1.0.5  27dec2026  Eric A. Booth, Sr Researcher, Texas 2036
 *! Stamp a logo onto a Stata graph: export the graph, composite a logo, save it.
 *!
 *! Syntax:
@@ -29,6 +29,9 @@
 *!
 *
 * Versions
+*   1.0.5  27dec2026  a JPG gets a white background where the image is
+*                     transparent; saving() does not accept a .gph file or the
+*                     logo file
 *   1.0.4  27dec2026  a color logo keeps its colors on a grayscale image; the
 *                     current graph stays current
 *   1.0.3  24dec2026  file names with more than one period, such as fig.v2.png
@@ -123,6 +126,16 @@ program define addlogo, rclass
     if (_rc) {
         di as error `"addlogo: logo file not found: `macval(logo)'"'
         exit 601
+    }
+
+    // ---------- saving() is an image, and not the logo itself ----------
+    if (substr(lower(`"`saving'"'), -4, 4) == ".gph") {
+        di as error "addlogo: saving() must be an image file such as .png; a .gph file cannot contain the logo"
+        exit 198
+    }
+    if (`"`saving'"' == `"`logo'"') {
+        di as error "addlogo: saving() and logo() name the same file"
+        exit 198
     }
 
     // ---------- the saving() folder must exist ----------
@@ -351,7 +364,10 @@ program define addlogo, rclass
                 di as error `"addlogo: ImageMagick could not read or resize the logo: `macval(logo)'"'
                 exit 459
             }
-            _addlogo_run `"`errtmp'"' `""`magick'" "`base'" -colorspace sRGB "`logopng'" -gravity `grav' -geometry +`dx'+`dy' -composite "`outtmp'""'
+            // a JPG has no transparency: put white behind it, as Python does
+            local flat ""
+            if inlist(lower("`ext'"), ".jpg", ".jpeg", ".bmp") local flat -background white -alpha remove -alpha off
+            _addlogo_run `"`errtmp'"' `""`magick'" "`base'" -colorspace sRGB "`logopng'" -gravity `grav' -geometry +`dx'+`dy' -composite `flat' "`outtmp'""'
         }
 
         // ---------- confirm, then move into place ----------

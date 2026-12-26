@@ -119,6 +119,7 @@ Eric A. Booth, Sr Researcher, Texas 2036 (eric.a.booth@gmail.com), 2026. MIT-lic
 
 ## Changes
 
+- **1.0.5** (2026-12-27): a JPG gets a white background where the image is transparent, and `saving()` does not accept a `.gph` file or the logo file.
 - **1.0.4** (2026-12-27): a color logo keeps its colors on a grayscale image, and the current graph stays current.
 - **1.0.3** (2026-12-24): `saving()` accepts names with more than one period, such as `fig.v2.png`.
 - **1.0.2** (2026-11-09): `opacity()` fades any logo, including a JPG or a PNG without transparency, with both engines. `name()` works in batch mode after `addlogo using *.gph`. `scale()`, `pad()`, `width()`, and the `saving()` folder are checked before the graph is drawn. If compositing stops, the engine's own message is shown. On Windows, the usual Python and ImageMagick folders are searched.

@@ -1,5 +1,5 @@
 {smcl}
-{* *! version 1.0.4  2026-12-27}{...}
+{* *! version 1.0.5  2026-12-27}{...}
 {viewerjumpto "Syntax" "addlogo##syntax"}{...}
 {viewerjumpto "Description" "addlogo##description"}{...}
 {viewerjumpto "Getting started" "addlogo##quickstart"}{...}
@@ -109,7 +109,9 @@ background gives the cleanest result; {cmd:opacity()} can fade it further.
 {phang}
 {cmdab:sav:ing(}{it:file}{cmd:)} is the output file.  Its extension sets the
 format ({cmd:.png}, {cmd:.tif}, {cmd:.jpg}, {cmd:.pdf}).  Combine with
-{cmd:replace} to overwrite an existing file.  The result is composited into a
+{cmd:replace} to overwrite an existing file.  It cannot be a {cmd:.gph} file or the
+file named in {cmd:logo()} (r(198)).  Where the image is transparent, a JPG gets a
+white background.  The result is composited into a
 temporary file beside {cmd:saving()} and copied into place only on success, so
 {cmd:saving()} may name the same image as {cmd:using} (re-branding in place),
 and a failed run leaves an existing {cmd:saving()} file untouched.  The folder
@@ -236,6 +238,10 @@ On macOS, a Stata launched from the Dock has a minimal {cmd:PATH} that omits
 
 {marker changes}{...}
 {title:Changes}
+
+{phang}1.0.5 (2026-12-27): a JPG gets a white background where the image is
+transparent, and {cmd:saving()} does not accept a {cmd:.gph} file or the logo
+file.{p_end}
 
 {phang}1.0.4 (2026-12-27): a color logo keeps its colors on a grayscale image, and
 the current graph stays current.{p_end}
