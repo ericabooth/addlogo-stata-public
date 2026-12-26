@@ -1,4 +1,4 @@
-*! version 1.0.3  24dec2026  Eric A. Booth, Sr Researcher, Texas 2036
+*! version 1.0.4  27dec2026  Eric A. Booth, Sr Researcher, Texas 2036
 *! Stamp a logo onto a Stata graph: export the graph, composite a logo, save it.
 *!
 *! Syntax:
@@ -29,6 +29,8 @@
 *!
 *
 * Versions
+*   1.0.4  27dec2026  a color logo keeps its colors on a grayscale image; the
+*                     current graph stays current
 *   1.0.3  24dec2026  file names with more than one period, such as fig.v2.png
 *   1.0.2  09nov2026  opacity() fades any logo with both engines; name() works in
 *                     batch mode after addlogo using *.gph; scale(), pad(),
@@ -147,8 +149,8 @@ program define addlogo, rclass
     // ---------- working files ----------
     // All intermediates sit beside saving() with clean names: graph export
     // reads the suffix at the first period of the name, so Stata tempfile
-    // names are not used, and a period inside the name (fig.v2.png) becomes an
-    // underscore in the working names.
+    // names are not used, and a period or other sign inside the name
+    // (fig.v2.png) becomes an underscore in the working names.
     // The composite is written to a temporary output and copied over saving()
     // only when it succeeds, so using X, saving(X) never loses X.
     local sl = max(strrpos(`"`saving'"', "/"), strrpos(`"`saving'"', "\"))
@@ -162,7 +164,7 @@ program define addlogo, rclass
         local ext ""
     }
     local wdir  = substr(`"`stub'"', 1, `sl')
-    local wname = subinstr(substr(`"`stub'"', `sl' + 1, .), ".", "_", .)
+    local wname = ustrregexra(substr(`"`stub'"', `sl' + 1, .), "[^\w-]", "_")
     local stub `"`wdir'`wname'"'
     local basepng `"`stub'__addlogo_base.png"'
     local logopng `"`stub'__addlogo_logo.png"'
@@ -172,6 +174,10 @@ program define addlogo, rclass
     foreach f in basepng logopng outtmp wtmp errtmp {
         capture erase `"``f''"'
     }
+
+    // the graph that is current now, to make it current again at the end
+    local curgraph ""
+    capture local curgraph `"`._Gr_Global.current_graph'"'
 
     capture noisily {
         // ---------- resolve the base image ----------
@@ -345,7 +351,7 @@ program define addlogo, rclass
                 di as error `"addlogo: ImageMagick could not read or resize the logo: `macval(logo)'"'
                 exit 459
             }
-            _addlogo_run `"`errtmp'"' `""`magick'" "`base'" "`logopng'" -gravity `grav' -geometry +`dx'+`dy' -composite "`outtmp'""'
+            _addlogo_run `"`errtmp'"' `""`magick'" "`base'" -colorspace sRGB "`logopng'" -gravity `grav' -geometry +`dx'+`dy' -composite "`outtmp'""'
         }
 
         // ---------- confirm, then move into place ----------
@@ -362,6 +368,9 @@ program define addlogo, rclass
         capture erase `"``f''"'
     }
     capture graph drop _addlogo_gph
+    if ("`curgraph'" != "") {
+        if ("`curgraph'" != "`._Gr_Global.current_graph'") capture quietly graph display `curgraph'
+    }
     if (`rc') exit `rc'
 
     di as text "addlogo: wrote " as result `""`saving'""' ///

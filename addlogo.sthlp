@@ -1,5 +1,5 @@
 {smcl}
-{* *! version 1.0.3  2026-12-24}{...}
+{* *! version 1.0.4  2026-12-27}{...}
 {viewerjumpto "Syntax" "addlogo##syntax"}{...}
 {viewerjumpto "Description" "addlogo##description"}{...}
 {viewerjumpto "Getting started" "addlogo##quickstart"}{...}
@@ -59,7 +59,7 @@ or a {cmd:.gph} file; default {cmd:2400}{p_end}
 inside the plot region, so {cmd:addlogo} exports the graph and then composites
 the logo onto the exported image.  The logo is sized {it:relative to the graph}
 (see {cmd:scale()}), so it keeps the same proportions at whatever export
-resolution you choose -- which keeps a set of figures looking consistent.
+resolution you choose.
 
 {pstd}
 With no {cmd:using}, the current graph (or the one named in {cmd:name()}) is
@@ -76,8 +76,8 @@ TIF, JPG, or PDF; the format is taken from the {cmd:saving()} extension.
 {title:Getting started}
 
 {pstd}
-The pattern is always the same -- draw a graph, then hand its name, your logo,
-and an output file to {cmd:addlogo}:
+Draw a graph, then give its name, your logo, and an output file to
+{cmd:addlogo}:
 
 {p 8 12 2}{it:(draw a graph)} {cmd:..., name(}{it:mygraph}{cmd:, replace)}{p_end}
 {p 8 12 2}{cmd:addlogo, logo(}{it:your_logo.png}{cmd:) saving(}{it:out.png}{cmd:) name(}{it:mygraph}{cmd:) replace}{p_end}
@@ -120,7 +120,7 @@ named in {cmd:saving()} must already exist (r(603) otherwise).  A leading
 {dlgtab:Placement}
 
 {phang}
-{cmdab:pos:ition(}{it:anchor}{cmd:)} chooses one of nine anchors: {cmd:nw n ne}
+{cmdab:pos:ition(}{it:anchor}{cmd:)} chooses an anchor: {cmd:nw n ne}
 (top), {cmd:w c e} (middle), {cmd:sw s se} (bottom).  Long forms
 ({cmd:northwest}, {cmd:north}, {cmd:top-left}, {cmd:top}, {cmd:center},
 {cmd:centre}, {cmd:middle}, {cmd:left}, {cmd:right}, {cmd:bottom-right}, ...)
@@ -130,7 +130,8 @@ default is {cmd:se} (bottom-right).
 {phang}
 {cmdab:sc:ale(}{it:#}{cmd:)} sets the logo width as a fraction of the graph
 width.  {cmd:scale(.12)} (the default) makes the logo 12% as wide as the graph.
-It must be greater than 0 and at most 1.
+It must be greater than 0 and at most 1.  A logo taller than the graph is
+cropped at the edge.
 
 {phang}
 {cmd:pad(}{it:#}{cmd:)} is the margin between the logo and the graph edge, as a
@@ -236,6 +237,9 @@ On macOS, a Stata launched from the Dock has a minimal {cmd:PATH} that omits
 {marker changes}{...}
 {title:Changes}
 
+{phang}1.0.4 (2026-12-27): a color logo keeps its colors on a grayscale image, and
+the current graph stays current.{p_end}
+
 {phang}1.0.3 (2026-12-24): {cmd:saving()} accepts names with more than one period,
 such as {cmd:fig.v2.png}.{p_end}
 
@@ -270,5 +274,5 @@ a raster-in-PDF, which embeds fine for most uses.
 {pstd}
 Eric A. Booth, Sr Researcher, Texas 2036.
 Email {browse "mailto:eric.a.booth@gmail.com":eric.a.booth@gmail.com}.
-MIT-licensed.  A companion to {help googlechart}, {help googlesheets}, and
-{help webapi}.
+MIT-licensed.  Related commands on SSC are {cmd:googlechart}, {cmd:googlesheets},
+and {cmd:webapi}.

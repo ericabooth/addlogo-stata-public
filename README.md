@@ -1,13 +1,13 @@
 # addlogo — stamp a logo onto your Stata graphs
 
-**Brand any Stata graph with a logo in one command: export the graph, composite the logo, done.**
+**Exports a Stata graph and stamps a logo onto the image.**
 
 ```stata
 twoway (scatter price mpg) (lfit price mpg), name(fig1, replace)
 addlogo, logo("mylogo.png") saving("fig1.png") name(fig1) replace
 ```
 
-Stata has no way to place a raster image inside the plot region, so `addlogo` exports the current (or named) graph and composites a logo onto it. The logo is sized *relative to the graph*, so it looks the same whether you export at 1200px or 4800px — the key to a consistent look across a report or a slide deck. It works on the current graph, a named graph, a saved `.gph`, or an already-exported image, at nine positions, with adjustable opacity, to PNG / TIF / JPG / PDF.
+Stata has no way to place a raster image inside the plot region, so `addlogo` exports the current (or named) graph and composites a logo onto it. The logo is sized *relative to the graph*, so it looks the same whether you export at 1200px or 4800px. It works on the current graph, a named graph, a saved `.gph`, or an already-exported image, with a choice of position and opacity, to PNG / TIF / JPG / PDF.
 
 The compositing is done by **ImageMagick** or by a small **Python + Pillow** helper — whichever you have installed. `engine(auto)` (the default) picks one for you.
 
@@ -37,7 +37,7 @@ net install addlogo, from("https://raw.githubusercontent.com/ericabooth/addlogo-
 help addlogo
 ```
 
-**3. macOS only — point Stata at the engine.** When Stata is launched from the Dock its `PATH` does not include `/opt/homebrew/bin`, so set the full path once in your `profile.do`. (`addlogo` also probes the usual Homebrew/system locations automatically, so this is belt-and-suspenders.)
+**3. macOS only — point Stata at the engine.** When Stata is launched from the Dock its `PATH` does not include `/opt/homebrew/bin`, so set the full path once in your `profile.do`. (`addlogo` also probes the usual Homebrew/system locations automatically.)
 
 ```stata
 global ADDLOGO_MAGICK "/opt/homebrew/bin/magick"      // if you use ImageMagick
@@ -67,7 +67,7 @@ The folder named in `saving()` must already exist. If compositing fails, `addlog
 
 ## Examples
 
-**One line per figure** — set the logo once, then brand every graph you export:
+**Set the logo once**, then brand every graph you export:
 
 ```stata
 global LOGO "path/to/brand.png"
@@ -110,7 +110,7 @@ python addlogo_helper.py --base fig.png --logo logo.png --out fig.png --position
 
 - **Transparency.** Use a PNG logo with an alpha channel; `opacity()` fades it further for watermarks.
 - **PDF / vector.** `saving(fig.pdf)` gives a raster-in-PDF that embeds fine in Beamer. For a *true vector* overlay, export the graph as `.svg` and inject an `<image>` tag, or overlay the logo at `\includegraphics` time with a TikZ node.
-- **Why not inside `twoway`?** Stata can't place a raster in the plot region, and rebuilding a logo from markers doesn't scale. Compositing after export is the robust, format-agnostic route.
+- **Why not inside `twoway`?** Stata can't place a raster in the plot region, and rebuilding a logo from markers doesn't scale. Adding the logo after export works for each image format that the engine can write.
 - **Try it:** `example_addlogo.do` in this repo brands `sysuse auto` with the shipped placeholder `testlogo.png`.
 
 ## Author and license
@@ -119,6 +119,7 @@ Eric A. Booth, Sr Researcher, Texas 2036 (eric.a.booth@gmail.com), 2026. MIT-lic
 
 ## Changes
 
+- **1.0.4** (2026-12-27): a color logo keeps its colors on a grayscale image, and the current graph stays current.
 - **1.0.3** (2026-12-24): `saving()` accepts names with more than one period, such as `fig.v2.png`.
 - **1.0.2** (2026-11-09): `opacity()` fades any logo, including a JPG or a PNG without transparency, with both engines. `name()` works in batch mode after `addlogo using *.gph`. `scale()`, `pad()`, `width()`, and the `saving()` folder are checked before the graph is drawn. If compositing stops, the engine's own message is shown. On Windows, the usual Python and ImageMagick folders are searched.
 - **1.0.1** (2026-11-09): long-form positions such as `northwest`, `top-left`, and `center` work with both engines, and an unknown position is an error. `addlogo using X, saving(X) replace` re-brands a file in place. `logo()`, `saving()`, and `using` accept a leading `~`.

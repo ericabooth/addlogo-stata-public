@@ -5,7 +5,7 @@ d Stata cannot place a raster image inside the plot region, so addlogo
 d exports the current (or named) graph and composites a logo onto it,
 d sized relative to the graph width so it looks the same at any export
 d resolution.  It stamps the current graph, a named graph, a saved .gph,
-d or an already-exported image; nine positions, opacity, and PNG / TIF /
+d or an already-exported image; position, opacity, and PNG / TIF /
 d JPG / PDF output.
 d
 d The compositing is done by ImageMagick (the "magick" CLI) or by a
@@ -26,7 +26,7 @@ d KW: export
 d
 d Author: Eric A. Booth, Sr Researcher, Texas 2036
 d Support: eric.a.booth@gmail.com
-d Distribution-Date: 20261224
+d Distribution-Date: 20261227
 d
 f addlogo.ado
 f addlogo.sthlp

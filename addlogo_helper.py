@@ -76,8 +76,17 @@ def main():
     if pos not in _VALID:
         _die("unknown position '%s'. Use one of: nw n ne w c e sw s se" % a.position)
 
-    base = Image.open(a.base).convert("RGBA")
-    logo = Image.open(a.logo).convert("RGBA")
+    def rgba(path):
+        im = Image.open(path)
+        info = dict(im.info)
+        if im.mode.startswith("I"):         # 16-bit grayscale: scale to 8 bits
+            im = im.convert("I").point(lambda v: v * (1 / 257)).convert("L")
+        im = im.convert("RGBA")
+        im.info.update(info)
+        return im
+
+    base = rgba(a.base)
+    logo = rgba(a.logo)
     bw, bh = base.size
 
     # --- size the logo relative to the base width ---
