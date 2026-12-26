@@ -1,17 +1,14 @@
 v 3
-d addlogo. Stamp a logo onto a Stata graph.
+d addlogo: stamp a logo onto a Stata graph
 d
-d Stata cannot place a raster image inside the plot region, so addlogo
-d exports the current (or named) graph and composites a logo onto it,
-d sized relative to the graph width so it looks the same at any export
-d resolution.  It stamps the current graph, a named graph, a saved .gph,
-d or an already-exported image; position, opacity, and PNG / TIF /
-d JPG / PDF output.
-d
-d The compositing is done by ImageMagick (the "magick" CLI) or by a
-d Python + Pillow helper -- whichever is present (engine(auto)).
-d
-d   addlogo [using image] , logo(file) saving(file) [position() scale() ...]
+d addlogo places a logo on a Stata graph, which Stata's graph commands
+d cannot do with an image file. It exports the current graph, a named
+d graph, or a saved .gph file, or takes an image that you have already
+d exported, and adds the logo at a size relative to the width of the
+d graph, so the result looks the same at any resolution. Options set the
+d position, padding, and opacity. The output can be PNG, TIF, JPG, or PDF.
+d The work is done by ImageMagick or by Python with the Pillow library,
+d whichever is installed.
 d
 d Requires: Stata 16+, plus one image engine --
 d   ImageMagick        (brew install imagemagick), or
