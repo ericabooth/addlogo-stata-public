@@ -309,6 +309,9 @@ program define addlogo, rclass
                 exit 601
             }
             local pyscript "`r(fn)'"
+            // PLUS can start with ~ , which a quoted shell path keeps as typed
+            if (substr(`"`pyscript'"', 1, 2) == "~/") ///
+                local pyscript `"`home'`=substr(`"`pyscript'"', 2, .)'"'
             _addlogo_run `"`errtmp'"' `""`py'" "`pyscript'" --base "`base'" --logo "`logo'" --out "`outtmp'" --position "`position'" --scale `scale' --pad `pad' --opacity `opacity'"'
         }
         else {   // magick
