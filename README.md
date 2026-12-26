@@ -119,6 +119,7 @@ Eric A. Booth, Sr Researcher, Texas 2036 (eric.a.booth@gmail.com), 2026. MIT-lic
 
 ## Changes
 
+- **1.0.6** (2026-12-27): both engines use the first image of a TIF with several, and `saving()` is compared with `logo()` by location, so `./logo.png` and `logo.png` are one file.
 - **1.0.5** (2026-12-27): a JPG gets a white background where the image is transparent, and `saving()` does not accept a `.gph` file or the logo file.
 - **1.0.4** (2026-12-27): a color logo keeps its colors on a grayscale image, and the current graph stays current.
 - **1.0.3** (2026-12-24): `saving()` accepts names with more than one period, such as `fig.v2.png`.

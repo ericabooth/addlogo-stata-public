@@ -1,5 +1,5 @@
 {smcl}
-{* *! version 1.0.5  2026-12-27}{...}
+{* *! version 1.0.6  2026-12-27}{...}
 {viewerjumpto "Syntax" "addlogo##syntax"}{...}
 {viewerjumpto "Description" "addlogo##description"}{...}
 {viewerjumpto "Getting started" "addlogo##quickstart"}{...}
@@ -238,6 +238,10 @@ On macOS, a Stata launched from the Dock has a minimal {cmd:PATH} that omits
 
 {marker changes}{...}
 {title:Changes}
+
+{phang}1.0.6 (2026-12-27): both engines use the first image of a TIF with several,
+and {cmd:saving()} is compared with {cmd:logo()} by
+location, so {cmd:./logo.png} and {cmd:logo.png} are one file.{p_end}
 
 {phang}1.0.5 (2026-12-27): a JPG gets a white background where the image is
 transparent, and {cmd:saving()} does not accept a {cmd:.gph} file or the logo

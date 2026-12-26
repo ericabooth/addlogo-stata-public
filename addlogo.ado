@@ -1,4 +1,4 @@
-*! version 1.0.5  27dec2026  Eric A. Booth, Sr Researcher, Texas 2036
+*! version 1.0.6  27dec2026  Eric A. Booth, Sr Researcher, Texas 2036
 *! Stamp a logo onto a Stata graph: export the graph, composite a logo, save it.
 *!
 *! Syntax:
@@ -29,6 +29,8 @@
 *!
 *
 * Versions
+*   1.0.6  27dec2026  both engines use the first image of a TIF with several;
+*                     saving() is compared with logo() by location
 *   1.0.5  27dec2026  a JPG gets a white background where the image is
 *                     transparent; saving() does not accept a .gph file or the
 *                     logo file
@@ -133,7 +135,8 @@ program define addlogo, rclass
         di as error "addlogo: saving() must be an image file such as .png; a .gph file cannot contain the logo"
         exit 198
     }
-    if (`"`saving'"' == `"`logo'"') {
+    mata: st_local("same", strofreal(_addlogo_fullname(st_local("saving")) == _addlogo_fullname(st_local("logo"))))
+    if (`same') {
         di as error "addlogo: saving() and logo() name the same file"
         exit 198
     }
@@ -317,10 +320,10 @@ program define addlogo, rclass
         else {   // magick
             // base width, to size the logo & pad relative to the graph
             if ("`c(os)'" == "Windows") {
-                capture quietly shell cmd /c ""`magick'" identify -format "%w" "`base'" > "`wtmp'" `nullerr'"
+                capture quietly shell cmd /c ""`magick'" identify -format "%w " "`base'" > "`wtmp'" `nullerr'"
             }
             else {
-                shell "`magick'" identify -format "%w" "`base'" > "`wtmp'" `nullerr'
+                shell "`magick'" identify -format "%w " "`base'" > "`wtmp'" `nullerr'
             }
             local _wline ""
             capture confirm file `"`wtmp'"'
@@ -330,7 +333,9 @@ program define addlogo, rclass
                 file read `fh' _wline
                 file close `fh'
             }
-            local bw = real(trim(`"`_wline'"'))
+            // a file with more than one image gives one width per image; the
+            // first image is the one used
+            local bw = real(word(`"`_wline'"', 1))
             // addlogo exported the base itself at width(): use that if the
             // probe could not run
             if ((`bw' >= . | `bw' <= 0) & "`exported'" == "1") local bw `width'
@@ -360,7 +365,7 @@ program define addlogo, rclass
             // resize + apply opacity, then composite.  -alpha set gives an
             // opaque logo (JPG, PNG without transparency) an alpha channel,
             // without which -channel A -evaluate multiply does nothing.
-            _addlogo_run `"`errtmp'"' `""`magick'" "`logo'" -alpha set -resize `lw'x -channel A -evaluate multiply `opacity' +channel "`logopng'""'
+            _addlogo_run `"`errtmp'"' `""`magick'" "`logo'[0]" -alpha set -resize `lw'x -channel A -evaluate multiply `opacity' +channel "`logopng'""'
             capture confirm file `"`logopng'"'
             if (_rc) {
                 _addlogo_showmsg `"`errtmp'"'
@@ -370,7 +375,7 @@ program define addlogo, rclass
             // a JPG has no transparency: put white behind it, as Python does
             local flat ""
             if inlist(lower("`ext'"), ".jpg", ".jpeg", ".bmp") local flat -background white -alpha remove -alpha off
-            _addlogo_run `"`errtmp'"' `""`magick'" "`base'" -colorspace sRGB "`logopng'" -gravity `grav' -geometry +`dx'+`dy' -composite `flat' "`outtmp'""'
+            _addlogo_run `"`errtmp'"' `""`magick'" "`base'[0]" -colorspace sRGB "`logopng'" -gravity `grav' -geometry +`dx'+`dy' -composite `flat' "`outtmp'""'
         }
 
         // ---------- confirm, then move into place ----------
@@ -429,4 +434,23 @@ program define _addlogo_showmsg
         file read `fh' line
     }
     file close `fh'
+end
+
+version 16.0
+mata:
+// a full file name in lower case; the folder is the one the system opens, so
+// ./logo.png, an absolute path, and a link to the folder give one name
+string scalar _addlogo_fullname(string scalar f)
+{
+    string scalar s, dir, base, here
+    s = pathisabs(f) ? f : pathjoin(pwd(), f)
+    dir = base = ""
+    pathsplit(s, dir, base)
+    here = pwd()
+    if (_chdir(dir) == 0) {
+        s = pathjoin(pwd(), base)
+        (void) _chdir(here)
+    }
+    return(ustrlower(subinstr(s, char(92), "/")))
+}
 end
