@@ -108,6 +108,12 @@ program define addlogo, rclass
     }
     local position `pos'
 
+    mata: st_local("misread", strofreal(_addlogo_misread("saving")))
+    if `misread' {
+        di as error "addlogo: saving(): Stata reads a part of the name as a macro ($ or a left quote); use another name"
+        exit 198
+    }
+
     // expand a leading ~ ourselves (external programs do not)
     local home : env HOME
     if (`"`home'"' == "") local home : env USERPROFILE
@@ -135,7 +141,7 @@ program define addlogo, rclass
         di as error "addlogo: saving() must be an image file such as .png; a .gph file cannot contain the logo"
         exit 198
     }
-    mata: st_local("same", strofreal(_addlogo_fullname(st_local("saving")) == _addlogo_fullname(st_local("logo"))))
+    mata: st_local("same", strofreal(_addlogo_same(st_local("saving"), st_local("logo"))))
     if (`same') {
         di as error "addlogo: saving() and logo() name the same file"
         exit 198
@@ -439,7 +445,8 @@ end
 version 16.0
 mata:
 // a full file name in lower case; the folder is the one the system opens, so
-// ./logo.png, an absolute path, and a link to the folder give one name
+// ./logo.png, an absolute path, and a link to the folder give one name; an
+// accented letter has one form
 string scalar _addlogo_fullname(string scalar f)
 {
     string scalar s, dir, base, here
@@ -452,6 +459,29 @@ string scalar _addlogo_fullname(string scalar f)
         s = pathjoin(pwd(), base)
         (void) _chdir(here)
     }
-    return(ustrlower(subinstr(s, char(92), "/")))
+    return(ustrlower(ustrnormalize(subinstr(s, char(92), "/"), "nfc")))
+}
+
+// Do two names point to one file?  On Mac and Linux the system is asked too,
+// because one name can be a link to the file.
+real scalar _addlogo_same(string scalar a, string scalar b)
+{
+    string scalar t, q, e
+    if (_addlogo_fullname(a) == _addlogo_fullname(b)) return(1)
+    if (st_global("c(os)") == "Windows" | !fileexists(a) | !fileexists(b)) return(0)
+    t = st_tempfilename()
+    q = char(39)
+    e = q + char(92) + q + q
+    st_local("_al_cmd", "[ " + q + subinstr(a, q, e) + q + " -ef " + q + subinstr(b, q, e) + q + " ] && echo 1 > " + q + t + q)
+    stata("quietly shell " + char(96) + "macval(_al_cmd)" + char(39), 1)
+    return(fileexists(t))
+}
+
+// Does Stata read a part of the text in local macro n as a macro of its own?
+// A file name with such a part would lead to another file.
+real scalar _addlogo_misread(string scalar n)
+{
+    if (_stata("local _al_v " + char(96) + char(34) + char(96) + n + char(39) + char(34) + char(39), 1)) return(1)
+    return(st_local("_al_v") != st_local(n))
 }
 end
