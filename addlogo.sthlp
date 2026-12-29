@@ -57,7 +57,7 @@ or a {cmd:.gph} file; default {cmd:2400}{p_end}
 {pstd}
 {cmd:addlogo} adds a logo to a Stata graph.  Stata cannot place a raster image
 inside the plot region, so {cmd:addlogo} exports the graph and then composites
-the logo onto the exported image.  The logo is sized {it:relative to the graph}
+the logo onto the exported image.  The logo is sized relative to the graph
 (see {cmd:scale()}), so it keeps the same proportions at whatever export
 resolution you choose.
 
@@ -83,16 +83,16 @@ Draw a graph, then give its name, your logo, and an output file to
 {p 8 12 2}{cmd:addlogo, logo(}{it:your_logo.png}{cmd:) saving(}{it:out.png}{cmd:) name(}{it:mygraph}{cmd:) replace}{p_end}
 
 {pstd}
-A complete, copy-paste example using Stata's own {cmd:auto} data (any PNG will
-do for {cmd:logo()}):
+A complete example with the {cmd:auto} data (any PNG will do for
+{cmd:logo()}):
 
 {phang2}{cmd:. sysuse auto, clear}{p_end}
 {phang2}{cmd:. scatter price mpg, name(g1, replace)}{p_end}
 {phang2}{cmd:. addlogo, logo("logo.png") saving("price_mpg.png") name(g1) replace}{p_end}
 
 {pstd}
-That writes {cmd:price_mpg.png} with your logo in the bottom-right corner.  From
-there, move it with {cmd:position()}, resize it with {cmd:scale()}, and fade it
+This writes {cmd:price_mpg.png} with your logo in the bottom-right corner.  You
+can move the logo with {cmd:position()}, resize it with {cmd:scale()}, and fade it
 to a watermark with {cmd:opacity()}.  See {help addlogo##examples:Examples} for
 more.
 
@@ -180,11 +180,12 @@ python.org installs under {cmd:%LOCALAPPDATA%/Programs/Python}, and the
 {pstd}
 {cmd:addlogo} needs one image compositor:
 
-{p 8 12 2}o  {bf:ImageMagick} -- install with {cmd:brew install imagemagick}
-(macOS); it is used with no Python at all.{p_end}
-{p 8 12 2}o  {bf:Python + Pillow} -- install with {cmd:pip install Pillow}, or
-with {cmd:brew install pillow} if your Python comes from Homebrew; the
-shipped helper {cmd:addlogo_helper.py} does the compositing.{p_end}
+{p 8 12 2}o  ImageMagick.  Install it with {cmd:brew install imagemagick}
+(macOS).  It does not need Python.{p_end}
+{p 8 12 2}o  Python with Pillow.  Install Pillow with {cmd:pip install Pillow}, or
+with {cmd:brew install pillow} if your Python comes from Homebrew.  The
+helper {cmd:addlogo_helper.py}, which is part of the package, does the
+compositing.{p_end}
 
 {pstd}
 On macOS, a Stata launched from the Dock has a minimal {cmd:PATH} that omits
@@ -272,10 +273,10 @@ is an error. {cmd:addlogo using X, saving(X) replace} re-brands a file in place.
 {title:Remarks}
 
 {pstd}
-For a true {it:vector} logo overlay in LaTeX / Beamer, export the graph as
+For a vector logo overlay in LaTeX or Beamer, export the graph as
 {cmd:.svg} and inject an {cmd:<image>} tag, or overlay the logo at
-{cmd:\includegraphics} time with a TikZ node.  {cmd:saving(fig.pdf)} here gives
-a raster-in-PDF, which embeds fine for most uses.
+{cmd:\includegraphics} time with a TikZ node.  {cmd:saving(fig.pdf)} writes
+a raster image inside a PDF, which embeds fine for most uses.
 
 
 {marker author}{...}
@@ -285,4 +286,4 @@ a raster-in-PDF, which embeds fine for most uses.
 Eric A. Booth, Sr Researcher, Texas 2036.
 Email {browse "mailto:eric.a.booth@gmail.com":eric.a.booth@gmail.com}.
 MIT-licensed.  Related commands on SSC are {cmd:googlechart}, {cmd:googlesheets},
-and {cmd:webapi}.
+and {cmd:webapi}.{p_end}
